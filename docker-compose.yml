@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  fortigate-reboot:
+    build: .
+    container_name: fortigate-port-manager
+    restart: unless-stopped
+    environment:
+      - FORTIGATE_HOST=${FORTIGATE_HOST}
+      - FORTIGATE_USER=${FORTIGATE_USER:-admin}
+      - FORTIGATE_PASSWORD=${FORTIGATE_PASSWORD}
+      - PORT_NAME=${PORT_NAME:-wan2}
+      - WAIT_TIME=${WAIT_TIME:-60}
+      - VERIFY_SSL=${VERIFY_SSL:-false}
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - fortigate-network
+
+networks:
+  fortigate-network:
+    driver: bridge
